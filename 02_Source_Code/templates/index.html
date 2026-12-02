@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Text to Video Generator</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: #0f0101;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 800px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #444;
+        }
+
+        input {
+            width: 80%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 12px 25px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #5a67d8;
+            transform: scale(1.05);
+        }
+
+        .video-box {
+            margin-top: 25px;
+        }
+
+        video {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .download-btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: #48bb78;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .download-btn:hover {
+            background: #38a169;
+        }
+
+        .footer {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #888;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>🎬 Text to Video based presentation </h2>
+
+    <form method="post">
+        <input type="text" name="topic" placeholder="Enter topic (e.g. AI, Pollution)" required><br>
+        <input type="number" name="num_slides" placeholder="Number of slides (1-10)" min="1" max="10" required><br>
+        <button type="submit">Generate</button>
+    </form>
+
+    {% if video %}
+    <div class="video-box">
+        <h3>🎥 Generated Video</h3>
+        <video controls>
+            <source src="{{ video }}" type="video/mp4">
+        </video>
+    </div>
+    {% endif %}
+
+    {% if ppt %}
+    <div>
+        <h3>📥 Download PPT</h3>
+        <a href="{{ ppt }}" class="download-btn" download>Download Presentation</a>
+    </div>
+    {% endif %}
+
+    <div class="footer">
+        ✨ Built with Flask 
+    </div>
+</div>
+
+</body>
+</html>
